@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px/1.5 system-ui, sans-serif; margin: 0; padding: 12px; width: 300px; background: #1b1c1f; color: #e8e8ea; }
+    h1 { font-size: 14px; margin: 0 0 10px; }
+    label { display: block; margin: 10px 0 4px; color: #b8b9be; font-size: 12px; }
+    input[type=text], input[type=password], input[type=number] { box-sizing: border-box; width: 100%; padding: 6px 8px; border: 1px solid #3a3b40; border-radius: 6px; background: #26272b; color: #e8e8ea; font: inherit; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 7px 10px; border: 0; border-radius: 6px; background: #4d6bfe; color: #fff; font: inherit; cursor: pointer; }
+    button.secondary { background: #34353a; }
+    button:disabled { opacity: .6; cursor: default; }
+    #msg { margin-top: 10px; min-height: 18px; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+    .ok { color: #6ee7a0; }
+    .err { color: #ff8f8f; }
+    .hint { margin-top: 10px; color: #8b8c92; font-size: 11px; line-height: 1.5; }
+    code { background: #2a2b30; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>DeepSeek Agent Bridge</h1>
+  <label for="endpoint">本地服务地址</label>
+  <input id="endpoint" type="text" placeholder="http://127.0.0.1:8765" spellcheck="false">
+  <label for="token">Bridge Token</label>
+  <input id="token" type="password" placeholder="粘贴本地服务启动时打印的 token" spellcheck="false" autocomplete="off">
+  <label for="timeout">单条命令超时（秒，1–3600）</label>
+  <input id="timeout" type="number" min="1" max="3600" step="1" placeholder="600">
+  <div class="row">
+    <button id="save">保存</button>
+    <button id="test" class="secondary">测试连接</button>
+  </div>
+  <div id="msg"></div>
+  <div class="hint">
+    启动本地服务：在 <code>server/</code> 目录执行 <code>go run .</code>，token 会打印在终端，并保存在 <code>~/.config/freeds-bridge/token</code>。<br>
+    然后在 DeepSeek 输入框下方点击 <code>Agent Bridge</code> 按钮，勾选“自动”并点击“填入提示词”开始。默认超时 600 秒，耗时任务可调大或启动服务时加 <code>-timeout</code>。
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Build artifacts
+/freeds-bridge
+/server/freeds-bridge
+/server/server
+*.exe
+
+# Dependencies and local test artifacts
+node_modules/
+/*.log
+/*.png
+
+# Local secrets / environment
+.env
+.env.*
+*.token
+server/local/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

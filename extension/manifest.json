@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Agent Bridge",
+  "version": "0.1.0",
+  "description": "让 chat.deepseek.com 通过 <run_bash> 标签调用本地 Go 服务执行命令。",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DeepSeek Agent Bridge"
+  }
+}
